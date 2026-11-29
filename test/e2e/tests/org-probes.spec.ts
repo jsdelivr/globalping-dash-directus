@@ -142,10 +142,10 @@ test('An org probe is not offered for local adoption', async ({ org, user: outsi
 		localAdoptionServer: JSON.stringify({ token, ips: [ '192.168.0.10' ] }),
 	});
 
-	const listed = await actors.admin.get('/local-adoption', { headers: { 'true-client-ip': ip } });
+	const listed = await actors.admin.get('/local-adoption', { headers: { 'x-forwarded-for': ip } });
 	expect(listed.data).toEqual([]);
 
-	const adopted = await actors.outsider.post('/local-adoption/adopt', { token, accountId: outsider.account_id }, { headers: { 'true-client-ip': ip } });
+	const adopted = await actors.outsider.post('/local-adoption/adopt', { token, accountId: outsider.account_id }, { headers: { 'x-forwarded-for': ip } });
 	expect(adopted.status).toBe(404);
 
 	const probe = await sql('gp_probes').where({ ip }).first('account_id');
@@ -276,10 +276,10 @@ test('a local probe is adopted into the account it was asked for, leaving the pe
 	const orgProbeId = await addProbe({ ip: orgIp, localAdoptionServer: JSON.stringify({ token: orgToken, ips: [ orgIp ] }) });
 	const personalProbeId = await addProbe({ ip: personalIp, localAdoptionServer: JSON.stringify({ token: personalToken, ips: [ personalIp ] }) });
 
-	const intoOrg = await actors.admin.post('/local-adoption/adopt', { token: orgToken, accountId: org.account_id }, { headers: { 'true-client-ip': orgIp } });
+	const intoOrg = await actors.admin.post('/local-adoption/adopt', { token: orgToken, accountId: org.account_id }, { headers: { 'x-forwarded-for': orgIp } });
 	expect(intoOrg.status).toBe(200);
 
-	const intoPersonal = await actors.admin.post('/local-adoption/adopt', { token: personalToken, accountId: org.admin.account_id }, { headers: { 'true-client-ip': personalIp } });
+	const intoPersonal = await actors.admin.post('/local-adoption/adopt', { token: personalToken, accountId: org.admin.account_id }, { headers: { 'x-forwarded-for': personalIp } });
 	expect(intoPersonal.status).toBe(200);
 
 	const [ orgProbe, personalProbe ] = await Promise.all([

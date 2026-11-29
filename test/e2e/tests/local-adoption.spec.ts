@@ -69,7 +69,7 @@ test('Local adoption endpoint adopts probe', async ({ user }) => {
 	const listRes = await axios.get<{ publicIp: string; localIps: string[] }[]>(`${process.env.DIRECTUS_URL}/local-adoption`, {
 		headers: {
 			'Authorization': `Bearer ${accessToken}`,
-			'true-client-ip': probeIp,
+			'x-forwarded-for': probeIp,
 		},
 	});
 
@@ -83,7 +83,7 @@ test('Local adoption endpoint adopts probe', async ({ user }) => {
 	}, {
 		headers: {
 			'Authorization': `Bearer ${accessToken}`,
-			'true-client-ip': probeIp,
+			'x-forwarded-for': probeIp,
 		},
 	});
 
