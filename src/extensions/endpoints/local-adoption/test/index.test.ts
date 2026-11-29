@@ -67,6 +67,7 @@ describe('local-adoption endpoint', () => {
 		};
 
 		knexQueryBuilder.where.returns(knexQueryBuilder);
+		knexQueryBuilder.where.withArgs(sinon.match.func).yields(knexQueryBuilder).returns(knexQueryBuilder);
 		knexQueryBuilder.orWhere.returns(knexQueryBuilder);
 		knexQueryBuilder.whereNull.returns(knexQueryBuilder);
 		knexQueryBuilder.whereNotNull.returns(knexQueryBuilder);
@@ -103,6 +104,7 @@ describe('local-adoption endpoint', () => {
 		} as unknown as EndpointExtensionContext;
 
 		app = express();
+		app.set('trust proxy', 1);
 		app.use(express.json());
 
 		app.use(((req: any, _res: Response, next: NextFunction) => {
@@ -143,7 +145,8 @@ describe('local-adoption endpoint', () => {
 		it('should return IPs available for local adoption', async () => {
 			const res = await request(app)
 				.get('/')
-				.set('X-Forwarded-For', clientIp);
+				.set('X-Forwarded-For', `192.0.2.124, ::ffff:${clientIp}`)
+				.set('True-Client-IP', '192.0.2.123');
 
 			expect(res.status).to.equal(200);
 			expect(res.header['cache-control']).to.equal('no-store, private');
@@ -161,6 +164,7 @@ describe('local-adoption endpoint', () => {
 			expect(knexQueryBuilder.whereNull.calledWith('account_id')).to.equal(true);
 			expect(knexQueryBuilder.whereNotNull.calledWith('localAdoptionServer')).to.equal(true);
 			expect(knexQueryBuilder.where.calledWith('status', 'ready')).to.equal(true);
+			expect(knexQueryBuilder.where.calledWith('ip', clientIp)).to.equal(true);
 		});
 
 		it('should return empty array if no probes match', async () => {
@@ -188,7 +192,8 @@ describe('local-adoption endpoint', () => {
 		it('should adopt probe successfully', async () => {
 			const res = await request(app)
 				.post('/adopt')
-				.set('X-Forwarded-For', clientIp)
+				.set('X-Forwarded-For', `192.0.2.124, ${clientIp}`)
+				.set('True-Client-IP', '192.0.2.123')
 				.send({
 					token: 'valid-token-123',
 					accountId: 'account-id',
@@ -198,6 +203,7 @@ describe('local-adoption endpoint', () => {
 			expect(res.body).to.deep.include({ id: 'probe-1', account_id: 'account-id' });
 
 			expect(knexQueryBuilder.first.called).to.equal(true);
+			expect(knexQueryBuilder.where.calledWith('ip', clientIp)).to.equal(true);
 			expect(updateOne.called).to.equal(true);
 
 			expect(updateOne.args[0]?.[1]).to.deep.include({

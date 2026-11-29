@@ -1,13 +1,13 @@
-import { IncomingMessage } from 'node:http';
+import type { Request } from 'express';
 
 const ipv4MappedPattern = /^::ffff:/i;
 
 /**
- * Returns the real client IP provided by Cloudflare.
+ * Uses the client IP resolved by Express using Directus's proxy trust settings.
  * Normalizes IPv4-mapped IPv6 address into IPv4.
  */
-export const getIpFromRequest = (req: IncomingMessage) => {
-	const ip = typeof req.headers['true-client-ip'] === 'string' ? req.headers['true-client-ip'] : req.socket.remoteAddress || '';
+export const getIpFromRequest = (req: Request) => {
+	const ip = req.ip || '';
 
 	if (ipv4MappedPattern.test(ip)) {
 		return ip.slice(7);
