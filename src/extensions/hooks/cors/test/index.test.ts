@@ -34,6 +34,22 @@ describe('cors hook', () => {
 	});
 
 	describe('createCorsMiddleware', () => {
+		it('limits a preview backend to its paired dashboard origin', () => {
+			const origin = 'https://dash-pr-42.preview.example.com';
+			const middleware = createCorsMiddleware(origin);
+			const next = sinon.stub();
+
+			for (const candidate of [ origin, 'https://dash.globalping.io', 'https://dash-pr-43.preview.example.com' ]) {
+				const req = { headers: { origin: candidate }, method: 'GET' } as Request;
+				const setHeader = sinon.stub();
+				const res = { getHeader: sinon.stub(), setHeader } as unknown as Response;
+
+				middleware(req, res, next);
+
+				expect(setHeader.calledWith('Access-Control-Allow-Origin', candidate)).to.equal(candidate === origin);
+			}
+		});
+
 		it('reflects trusted origins and continues non-preflight requests', () => {
 			const middleware = createCorsMiddleware();
 			const req = {

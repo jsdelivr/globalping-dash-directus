@@ -1,0 +1,89 @@
+#!/bin/sh
+
+set -eu
+
+directus_host=${SERVICE_FQDN_DIRECTUS:-}
+if [ -z "$directus_host" ]; then
+  directus_host=$(sed -nE "s/^SERVICE_FQDN_DIRECTUS=('([a-z0-9.-]+)'|([a-z0-9.-]+))$/\2\3/p" /artifacts/build-time.env)
+fi
+
+case "$directus_host" in
+  pr-*.*) label=${directus_host%%.*}; pr=${label#pr-} ;;
+  *) echo 'Expected a native Directus preview host beginning with pr-N.' >&2; exit 1 ;;
+esac
+case "$pr" in
+  ''|0*|*[!0-9]*) echo 'Invalid Directus PR number.' >&2; exit 1 ;;
+esac
+
+repo=https://github.com/jsdelivr/globalping-dash.git
+branches=$(curl --fail --silent --show-error --max-time 30 "https://api.github.com/repos/jsdelivr/globalping-dash-directus/pulls/$pr" |
+  jq -er 'select(.state == "open" and .head.repo.full_name == "jsdelivr/globalping-dash-directus") | [.head.ref, .base.ref] | @tsv')
+IFS="$(printf '\t')" read -r head_branch base_branch <<EOF
+$branches
+EOF
+git check-ref-format "refs/heads/$head_branch"
+git check-ref-format "refs/heads/$base_branch"
+
+# Git patterns can match a ref suffix, so compare the full ref in the result.
+refs=$(git ls-remote --heads "$repo" "refs/heads/$head_branch" "refs/heads/$base_branch" refs/heads/master)
+for branch in "$head_branch" "$base_branch" master; do
+  revision=$(printf '%s\n' "$refs" | awk -F '\t' -v ref="refs/heads/$branch" '$2 == ref { print $1; exit }')
+  [ -z "$revision" ] || break
+done
+if [ -z "$revision" ]; then
+  echo 'No matching, PR base, or master branch exists in globalping-dash.' >&2
+  exit 2
+fi
+
+# Coolify uses a fresh checkout. Refuse any path already supplied by the PR.
+if [ ! -f Dockerfile ] || [ -L Dockerfile ] || [ -e .preview.Dockerfile ] || [ -L .preview.Dockerfile ]; then
+  echo 'Expected a regular Dockerfile and no .preview.Dockerfile in the PR checkout.' >&2
+  exit 1
+fi
+if [ -e .preview-dashboard ] || [ -L .preview-dashboard ]; then
+  echo 'The PR checkout must not contain .preview-dashboard.' >&2
+  exit 1
+fi
+
+git init --quiet .preview-dashboard
+git -C .preview-dashboard fetch --quiet --depth 1 "$repo" "$revision"
+git -C .preview-dashboard checkout --quiet --detach "$revision"
+printf 'Dashboard %s at %s\n' "$branch" "$revision"
+
+# Extend the final runtime stage in a separate build recipe.
+{
+  awk '
+    { sub(/\r$/, ""); lines[NR] = $0 }
+    toupper($1) ~ /^FROM(\\)?$/ { runtime = NR }
+    END {
+      if (!runtime) exit 1
+      stage = lines[runtime]
+      last = runtime
+      while (stage ~ /\\[[:space:]]*$/ && last < NR) {
+        next_line = lines[++last]
+        if (next_line ~ /^[[:space:]]*(#|$)/) continue
+        sub(/\\[[:space:]]*$/, "", stage)
+        stage = stage next_line
+      }
+      sub(/[[:space:]]+[Aa][Ss][[:space:]]+[^[:space:]]+[[:space:]]*$/, "", stage)
+      for (i = 1; i < runtime; i++) print lines[i]
+      print stage " AS preview-runtime"
+      for (i = last + 1; i <= NR; i++) print lines[i]
+    }
+  ' Dockerfile
+  cat <<'DOCKERFILE'
+
+FROM dependencies AS preview-dependencies
+RUN pnpm --filter globalping-dash-directus deploy --prod --legacy /preview-deploy
+
+FROM preview-runtime
+COPY --from=preview-dependencies /preview-deploy/node_modules /preview/node_modules
+COPY package.json /preview/
+COPY snapshots /preview/snapshots
+COPY seeds /preview/seeds
+COPY src/extensions/migrations /preview/src/extensions/migrations
+COPY src/extensions/migration-utils /preview/src/extensions/migration-utils
+COPY scripts/preview/start.mjs /preview/start.mjs
+CMD ["node", "/preview/start.mjs"]
+DOCKERFILE
+} > .preview.Dockerfile

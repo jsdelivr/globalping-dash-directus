@@ -14,6 +14,7 @@
 		"knex": "^3.1.0",
 		"lodash": "^4.17.21",
 		"mysql": "^2.18.1",
+		"relative-day-utc": "^1.3.0",
 		"wait-on": "^9.0.1"
 	},
 	"devDependencies": {
@@ -41,7 +42,6 @@
 		"execa": "^9.6.0",
 		"husky": "^9.1.7",
 		"pm2": "^6.0.13",
-		"relative-day-utc": "^1.3.0",
 		"turbo": "2.11.11",
 		"typescript": "~5.8.3"
 	},

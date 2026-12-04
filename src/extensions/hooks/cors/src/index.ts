@@ -44,11 +44,11 @@ export const addVaryOrigin = (res: Response) => {
 	res.setHeader('Vary', [ ...values, 'Origin' ].join(', '));
 };
 
-export const createCorsMiddleware = () => (req: Request, res: Response, next: NextFunction) => {
+export const createCorsMiddleware = (previewOrigin?: string) => (req: Request, res: Response, next: NextFunction) => {
 	const origin = req.headers.origin;
 	addVaryOrigin(res);
 
-	if (!isTrustedOrigin(origin)) {
+	if (previewOrigin ? origin !== previewOrigin : !isTrustedOrigin(origin)) {
 		next();
 		return;
 	}
@@ -68,8 +68,10 @@ export const createCorsMiddleware = () => (req: Request, res: Response, next: Ne
 	next();
 };
 
-export default defineHook(({ init }) => {
+export default defineHook(({ init }, { env }) => {
+	const previewOrigin = env?.PREVIEW === true ? new URL(env.DASH_URL as string).origin : undefined;
+
 	init('middlewares.before', ({ app }) => {
-		app.use(createCorsMiddleware());
+		app.use(createCorsMiddleware(previewOrigin));
 	});
 });
