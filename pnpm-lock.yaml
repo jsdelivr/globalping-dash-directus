@@ -38,6 +38,9 @@ importers:
       mysql:
         specifier: ^2.18.1
         version: 2.18.1
+      relative-day-utc:
+        specifier: ^1.3.0
+        version: 1.3.0
       wait-on:
         specifier: ^9.0.1
         version: 9.0.1
@@ -114,9 +117,6 @@ importers:
       pm2:
         specifier: ^6.0.13
         version: 6.0.13
-      relative-day-utc:
-        specifier: ^1.3.0
-        version: 1.3.0
       turbo:
         specifier: 2.11.11
         version: 2.11.11
