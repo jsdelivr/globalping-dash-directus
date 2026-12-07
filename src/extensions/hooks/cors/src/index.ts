@@ -6,13 +6,9 @@ const TRUSTED_ORIGINS = [
 	/^http:\/\/(?:localhost|127\.0\.0\.1):(?:13000|13010|23000|23010)$/,
 ];
 
-export const isTrustedOrigin = (origin: string | undefined, previewOrigin?: string): boolean => {
+export const isTrustedOrigin = (origin: string | undefined): boolean => {
 	if (!origin) {
 		return false;
-	}
-
-	if (previewOrigin) {
-		return origin === previewOrigin;
 	}
 
 	try {
@@ -48,11 +44,11 @@ export const addVaryOrigin = (res: Response) => {
 	res.setHeader('Vary', [ ...values, 'Origin' ].join(', '));
 };
 
-export const createCorsMiddleware = (previewOrigin?: string) => (req: Request, res: Response, next: NextFunction) => {
+export const createCorsMiddleware = () => (req: Request, res: Response, next: NextFunction) => {
 	const origin = req.headers.origin;
 	addVaryOrigin(res);
 
-	if (!isTrustedOrigin(origin, previewOrigin)) {
+	if (!isTrustedOrigin(origin)) {
 		next();
 		return;
 	}
@@ -72,10 +68,8 @@ export const createCorsMiddleware = (previewOrigin?: string) => (req: Request, r
 	next();
 };
 
-export default defineHook(({ init }, { env }) => {
-	const previewOrigin = env?.PREVIEW === true ? new URL(env.DASH_URL as string).origin : undefined;
-
+export default defineHook(({ init }) => {
 	init('middlewares.before', ({ app }) => {
-		app.use(createCorsMiddleware(previewOrigin));
+		app.use(createCorsMiddleware());
 	});
 });

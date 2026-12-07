@@ -33,7 +33,6 @@ services:
         condition: service_healthy
     environment:
       <<: *preview-secret-overrides
-      PREVIEW: "true"
       PREVIEW_USER_PASSWORD: ${PREVIEW_USER_PASSWORD:-}
       PREVIEW_SIGNING_KEY: ${PREVIEW_SIGNING_KEY:-}
       DB_CLIENT: mysql
