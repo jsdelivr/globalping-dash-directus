@@ -44,7 +44,9 @@ services:
       timeout: 2s
       retries: 30
 
-  directus:
+  Directus:
+    # The PR hostname is the same when Coolify builds and starts the stack.
+    image: globalping-preview-directus:${SERVICE_FQDN_DIRECTUS:-${COMPOSE_PROJECT_NAME}}
     profiles: [preview]
     build:
       context: .
@@ -93,14 +95,15 @@ services:
       timeout: 3s
       retries: 3
 
-  dashboard:
+  Dashboard:
+    image: globalping-preview-dashboard:${SERVICE_FQDN_DIRECTUS:-${COMPOSE_PROJECT_NAME}}
     profiles: [preview]
     build:
       context: ./.preview-dashboard
       args:
         ROBOTS_DISALLOW_ALL: "1"
     depends_on:
-      directus:
+      Directus:
         condition: service_healthy
     environment:
       <<: *preview-secret-overrides
