@@ -2,6 +2,29 @@
 
 set -eu
 
+# Coolify uses a fresh checkout. Refuse any build path already supplied by the PR.
+if [ ! -f Dockerfile ] || [ -L Dockerfile ] || [ -e .preview.Dockerfile ] || [ -L .preview.Dockerfile ]; then
+  echo 'Expected a regular Dockerfile and no .preview.Dockerfile in the checkout.' >&2
+  exit 1
+fi
+if [ -e .preview-dashboard ] || [ -L .preview-dashboard ]; then
+  echo 'The checkout must not contain .preview-dashboard.' >&2
+  exit 1
+fi
+
+compose_profiles=${COMPOSE_PROFILES-}
+if [ -z "${COMPOSE_PROFILES+x}" ] && [ -f /artifacts/build-time.env ] &&
+  grep -qxF -e 'COMPOSE_PROFILES=base' -e "COMPOSE_PROFILES='base'" -e 'COMPOSE_PROFILES="base"' /artifacts/build-time.env; then
+  compose_profiles=base
+fi
+if [ "$compose_profiles" = base ]; then
+  echo 'Preparing static servers for the base deployment.'
+  mkdir .preview-dashboard
+  cp scripts/preview/base.Dockerfile .preview.Dockerfile
+  cp scripts/preview/base.Dockerfile .preview-dashboard/Dockerfile
+  exit 0
+fi
+
 directus_host=${SERVICE_FQDN_DIRECTUS:-}
 if [ -z "$directus_host" ]; then
   directus_host=$(sed -nE "s/^SERVICE_FQDN_DIRECTUS=('([a-z0-9.-]+)'|([a-z0-9.-]+))$/\2\3/p" /artifacts/build-time.env)
@@ -40,16 +63,6 @@ done
 if [ -z "$revision" ]; then
   echo 'No matching, PR base, or master branch exists in globalping-dash.' >&2
   exit 2
-fi
-
-# Coolify uses a fresh checkout. Refuse any path already supplied by the PR.
-if [ ! -f Dockerfile ] || [ -L Dockerfile ] || [ -e .preview.Dockerfile ] || [ -L .preview.Dockerfile ]; then
-  echo 'Expected a regular Dockerfile and no .preview.Dockerfile in the PR checkout.' >&2
-  exit 1
-fi
-if [ -e .preview-dashboard ] || [ -L .preview-dashboard ]; then
-  echo 'The PR checkout must not contain .preview-dashboard.' >&2
-  exit 1
 fi
 
 git init --quiet .preview-dashboard

@@ -7,8 +7,9 @@ x-preview-secret-overrides: &preview-secret-overrides
   PREVIEW_SIGNING_KEY: unused
 
 services:
-  mariadb:
+  MariaDB:
     image: mariadb:12.3.3
+    profiles: [preview]
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     environment:
       <<: *preview-secret-overrides
@@ -24,19 +25,25 @@ services:
       timeout: 2s
       retries: 30
 
-  directus:
+  Directus:
+    # The PR hostname is the same when Coolify builds and starts the stack.
+    image: globalping-preview-directus:${SERVICE_FQDN_DIRECTUS:-${COMPOSE_PROJECT_NAME}}
+    profiles: [base, preview]
     build:
       context: .
       dockerfile: .preview.Dockerfile
     depends_on:
-      mariadb:
+      MariaDB:
         condition: service_healthy
+        required: false
+    expose: ["8055"]
     environment:
       <<: *preview-secret-overrides
+      PORT: "8055"
       PREVIEW_USER_PASSWORD: ${PREVIEW_USER_PASSWORD:-}
       PREVIEW_SIGNING_KEY: ${PREVIEW_SIGNING_KEY:-}
       DB_CLIENT: mysql
-      DB_HOST: ${SERVICE_NAME_MARIADB:-mariadb}
+      DB_HOST: ${SERVICE_NAME_MARIADB:-MariaDB}
       DB_PORT: "3306"
       DB_DATABASE: dashboard-globalping
       DB_USER: directus
@@ -66,20 +73,23 @@ services:
       MAX_CREDITS_BONUS: "1500"
       ADOPTED_PROBES_REQUIRED_ONLINE_TIMES: "120"
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8055/server/health"]
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8055/server/health"]
       start_period: 5m
       interval: 10s
       timeout: 3s
       retries: 3
 
-  dashboard:
+  Dashboard:
+    image: globalping-preview-dashboard:${SERVICE_FQDN_DIRECTUS:-${COMPOSE_PROJECT_NAME}}
+    profiles: [base, preview]
     build:
       context: ./.preview-dashboard
       args:
         ROBOTS_DISALLOW_ALL: "1"
     depends_on:
-      directus:
+      Directus:
         condition: service_healthy
+    expose: ["13010"]
     environment:
       <<: *preview-secret-overrides
       HOST: 0.0.0.0
