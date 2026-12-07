@@ -16,8 +16,15 @@ case "$pr" in
 esac
 
 repo=https://github.com/jsdelivr/globalping-dash.git
-branches=$(curl --fail --silent --show-error --max-time 30 "https://api.github.com/repos/jsdelivr/globalping-dash-directus/pulls/$pr" |
-  jq -er 'select(.state == "open" and .head.repo.full_name == "jsdelivr/globalping-dash-directus") | [.head.ref, .base.ref] | @tsv')
+if ! pr_json=$(curl --fail --silent --show-error --max-time 30 "https://api.github.com/repos/jsdelivr/globalping-dash-directus/pulls/$pr"); then
+  printf 'Could not read Directus PR #%s from the GitHub API.\n' "$pr" >&2
+  exit 1
+fi
+if ! branches=$(printf '%s' "$pr_json" |
+  jq -er 'select(.state == "open" and .head.repo.full_name == "jsdelivr/globalping-dash-directus") | [.head.ref, .base.ref] | @tsv'); then
+  printf 'Directus PR #%s must be open and come from a branch in jsdelivr/globalping-dash-directus.\n' "$pr" >&2
+  exit 1
+fi
 IFS="$(printf '\t')" read -r head_branch base_branch <<EOF
 $branches
 EOF

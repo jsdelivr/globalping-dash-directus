@@ -178,11 +178,11 @@ const initialize = async (db) => {
 	const state = await db(STATE_TABLE).where({ id: 1 }).first('revision', 'pending_revision');
 
 	if (state && !state.revision) {
-		throw new Error('The first preview initialization was interrupted. Reset its database before retrying.');
+		throw new Error('The first preview initialization was interrupted. In Coolify, delete this PR preview and wait for deletion to finish before deploying again.');
 	}
 
 	if (state?.pending_revision && state.pending_revision !== revision) {
-		throw new Error('A different preview revision did not finish migrating. Retry that revision or reset the database.');
+		throw new Error('A different preview revision did not finish migrating. Retry that revision, or delete this PR preview in Coolify and wait for deletion to finish before deploying again.');
 	}
 
 	if (state?.revision === revision && !state.pending_revision) {

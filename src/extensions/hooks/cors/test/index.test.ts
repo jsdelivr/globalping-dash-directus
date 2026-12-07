@@ -46,7 +46,10 @@ describe('cors hook', () => {
 
 				middleware(req, res, next);
 
-				expect(setHeader.calledWith('Access-Control-Allow-Origin', candidate)).to.equal(candidate === origin);
+				const allowedOrigins = setHeader.args
+					.filter(([ name ]) => /^access-control-allow-origin$/i.test(name))
+					.map(([ , value ]) => value);
+				expect(allowedOrigins).to.deep.equal(candidate === origin ? [ origin ] : []);
 			}
 		});
 
