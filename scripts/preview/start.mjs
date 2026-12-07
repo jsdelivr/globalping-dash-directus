@@ -12,8 +12,8 @@ const env = { ...process.env };
 const revision = env.SOURCE_COMMIT;
 
 for (const key of [ 'DB_PASSWORD', 'ADMIN_PASSWORD', 'PREVIEW_USER_PASSWORD', 'PREVIEW_SIGNING_KEY' ]) {
-	if (!/^[a-f0-9]{64}$/.test(env[key] ?? '')) {
-		throw new Error(`${key} must be a 32-byte random secret encoded as hex.`);
+	if (!env[key]) {
+		throw new Error(`${key} is required.`);
 	}
 }
 
