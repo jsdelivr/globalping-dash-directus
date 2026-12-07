@@ -2,3 +2,5 @@
 **/node_modules
 **/dist
 /src/extensions/endpoints/city-autocomplete/data
+.env*
+.preview-dashboard
