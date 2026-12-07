@@ -6,9 +6,13 @@ const TRUSTED_ORIGINS = [
 	/^http:\/\/(?:localhost|127\.0\.0\.1):(?:13000|13010|23000|23010)$/,
 ];
 
-export const isTrustedOrigin = (origin: string | undefined): boolean => {
+export const isTrustedOrigin = (origin: string | undefined, previewOrigin?: string): boolean => {
 	if (!origin) {
 		return false;
+	}
+
+	if (previewOrigin) {
+		return origin === previewOrigin;
 	}
 
 	try {
@@ -48,7 +52,7 @@ export const createCorsMiddleware = (previewOrigin?: string) => (req: Request, r
 	const origin = req.headers.origin;
 	addVaryOrigin(res);
 
-	if (previewOrigin ? origin !== previewOrigin : !isTrustedOrigin(origin)) {
+	if (!isTrustedOrigin(origin, previewOrigin)) {
 		next();
 		return;
 	}
