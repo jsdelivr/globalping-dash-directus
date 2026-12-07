@@ -2,6 +2,16 @@
 
 set -eu
 
+compose_profiles=${COMPOSE_PROFILES-}
+if [ -z "${COMPOSE_PROFILES+x}" ] && [ -f /artifacts/build-time.env ] &&
+  grep -qxF -e 'COMPOSE_PROFILES=base' -e "COMPOSE_PROFILES='base'" -e 'COMPOSE_PROFILES="base"' /artifacts/build-time.env; then
+  compose_profiles=base
+fi
+if [ "$compose_profiles" = base ]; then
+  echo 'Skipping Dash preparation for the base deployment.'
+  exit 0
+fi
+
 directus_host=${SERVICE_FQDN_DIRECTUS:-}
 if [ -z "$directus_host" ]; then
   directus_host=$(sed -nE "s/^SERVICE_FQDN_DIRECTUS=('([a-z0-9.-]+)'|([a-z0-9.-]+))$/\2\3/p" /artifacts/build-time.env)

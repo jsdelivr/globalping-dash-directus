@@ -7,8 +7,28 @@ x-preview-secret-overrides: &preview-secret-overrides
   PREVIEW_SIGNING_KEY: unused
 
 services:
+  status:
+    image: busybox:1.37.0
+    profiles: [base]
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /www
+        printf '%s\n' '<!doctype html>' '<html lang="en">' \
+          '<meta charset="utf-8">' '<meta name="robots" content="noindex">' \
+          '<title>Directus PR previews</title>' '<h1>Directus PR previews</h1>' \
+          '<p>Open a Directus pull request to create a preview.</p>' > /www/index.html
+        exec httpd -f -p 8080 -h /www
+    expose: ["8080"]
+    environment:
+      <<: *preview-secret-overrides
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/"]
+
   mariadb:
     image: mariadb:12.3.3
+    profiles: [preview]
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     environment:
       <<: *preview-secret-overrides
@@ -25,6 +45,7 @@ services:
       retries: 30
 
   directus:
+    profiles: [preview]
     build:
       context: .
       dockerfile: .preview.Dockerfile
@@ -73,6 +94,7 @@ services:
       retries: 3
 
   dashboard:
+    profiles: [preview]
     build:
       context: ./.preview-dashboard
       args:
