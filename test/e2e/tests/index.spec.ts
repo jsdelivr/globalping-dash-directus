@@ -34,7 +34,7 @@ const addData = async (user: User) => {
 		account_id: user.account_id,
 		uuid: randomUUID(),
 		version: '0.28.0',
-		nodeVersion: 'v22.23.4',
+		nodeVersion: 'v22.23.5',
 		hardwareDevice: null,
 		customLocation: JSON.stringify({
 			city: 'Naples',
@@ -69,7 +69,7 @@ const addData = async (user: User) => {
 		account_id: user.account_id,
 		uuid: randomUUID(),
 		version: '0.28.0',
-		nodeVersion: 'v22.23.4',
+		nodeVersion: 'v22.23.5',
 		hardwareDevice: null,
 		allowedCountries: JSON.stringify([ 'CZ' ]),
 		customLocation: null,

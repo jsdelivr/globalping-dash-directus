@@ -10,7 +10,7 @@ const PROBE: Omit<ProbeToAdopt, 'ip'> = {
 	name: null,
 	account_id: null,
 	version: '0.28.0',
-	nodeVersion: 'v22.23.4',
+	nodeVersion: 'v22.23.5',
 	hardwareDevice: null,
 	hardwareDeviceFirmware: null,
 	tags: [],
