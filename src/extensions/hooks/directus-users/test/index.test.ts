@@ -84,21 +84,6 @@ describe('users hooks', () => {
 		});
 	});
 
-	describe('settings.read', () => {
-		it('should hide the File Library module for regular users and keep it for admins', async () => {
-			const content = { type: 'module', id: 'content', enabled: true };
-			const files = { type: 'module', id: 'files', enabled: true };
-			const settings = [{ module_bar: [ content, files ] }];
-			const readSettings = callbacks.filter['settings.read'];
-
-			const regularSettings = await readSettings?.(settings, {}, { accountability: { user: 'user-id', admin: false } });
-			expect(regularSettings).to.deep.equal([{ module_bar: [ content ] }]);
-
-			const adminSettings = await readSettings?.(settings, {}, { accountability: { user: 'admin-id', admin: true } });
-			expect(adminSettings).to.deep.equal([{ module_bar: [ content, files ] }]);
-		});
-	});
-
 	describe('users.delete', () => {
 		beforeEach(() => {
 			deleteUserIdToGithubId.clear();

@@ -31,21 +31,6 @@ export default defineHook(({ filter, action }, context) => {
 		}
 	});
 
-	filter('settings.read', (payload, _meta, { accountability }) => {
-		if (!accountability?.user || accountability.admin) {
-			return payload;
-		}
-
-		const settings = payload as Array<{ module_bar?: Array<{ type: string; id: string }> | null }>;
-		return settings.map((item) => {
-			if (!Array.isArray(item.module_bar)) {
-				return item;
-			}
-
-			return { ...item, module_bar: item.module_bar.filter(module => module.type !== 'module' || module.id !== 'files') };
-		});
-	});
-
 	filter('users.update', async (payload, { keys }, { accountability }) => {
 		const fields = payload as Fields;
 
