@@ -34,7 +34,7 @@ const addCredits = async (user: User) => {
 		account_id: user.account_id,
 		uuid: randomUUID(),
 		version: '0.28.0',
-		nodeVersion: 'v22.23.5',
+		nodeVersion: 'v22.24.0',
 		hardwareDevice: null,
 		allowedCountries: JSON.stringify([ 'CZ' ]),
 		customLocation: null,

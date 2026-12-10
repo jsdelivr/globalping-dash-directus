@@ -142,7 +142,7 @@ export const addProbe = async (fields: Record<string, unknown>) => {
 		systemTags: JSON.stringify([ 'datacenter-network' ]),
 		status: 'ready',
 		version: '0.28.0',
-		nodeVersion: 'v22.23.5',
+		nodeVersion: 'v22.24.0',
 		city: 'Prague',
 		country: 'CZ',
 		countryName: 'Czech Republic',
