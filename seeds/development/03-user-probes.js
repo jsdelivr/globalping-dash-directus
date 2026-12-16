@@ -15,10 +15,9 @@ export const seed = async (knex) => {
 
 	let user = await getUser();
 	const account = await knex('gp_accounts').where({ user: user.id }).first('id');
-	const probeId = randomUUID();
 
 	await knex('gp_probes').insert([{
-		id: probeId,
+		id: 'e3e7a348-1ac4-49c9-b489-dfcf047e14e2',
 		asn: 3302,
 		city: 'Naples',
 		country: 'IT',
@@ -84,7 +83,7 @@ export const seed = async (knex) => {
 		},
 	},
 	{
-		id: randomUUID(),
+		id: '3098b41a-5797-44d2-a2a6-66ab3744a3e9',
 		asn: 61493,
 		city: 'Buenos Aires',
 		country: 'AR',
@@ -117,7 +116,7 @@ export const seed = async (knex) => {
 		region: 'South America',
 	},
 	{
-		id: randomUUID(),
+		id: '5a16c347-50bc-4583-9353-41f85e035a0f',
 		asn: 43939,
 		city: 'Krakow',
 		country: 'PL',
@@ -152,7 +151,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '7d92fc83-5085-4b4f-9ef9-2cf89af583f9',
 		asn: 15169,
 		city: 'London',
 		country: 'GB',
@@ -217,7 +216,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '21a1912e-f18b-4e04-a50d-ed03b741c8b5',
 		asn: 16509,
 		city: 'Singapore',
 		country: 'SG',
@@ -258,7 +257,7 @@ export const seed = async (knex) => {
 		region: 'South-eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '4a22ad10-bef7-4c37-8f83-5e0d8de8ad8f',
 		asn: 8075,
 		city: 'Sydney',
 		country: 'AU',
@@ -302,7 +301,7 @@ export const seed = async (knex) => {
 		originalLocation: null,
 	},
 	{
-		id: randomUUID(),
+		id: '8d15a0bc-f514-4684-ba03-cffcaf583585',
 		asn: 13335,
 		city: 'Frankfurt',
 		country: 'DE',
@@ -340,7 +339,7 @@ export const seed = async (knex) => {
 		originalLocation: null,
 	},
 	{
-		id: randomUUID(),
+		id: '4fa30a92-1a62-4f50-beaa-b89f825ad72e',
 		asn: 266927,
 		city: 'Sao Paulo',
 		country: 'BR',
@@ -395,7 +394,7 @@ export const seed = async (knex) => {
 		region: 'South America',
 	},
 	{
-		id: randomUUID(),
+		id: 'ef7bc670-2f98-4da5-8fbc-e095cf2a80c8',
 		asn: 15169,
 		city: 'Mumbai',
 		country: 'IN',
@@ -435,7 +434,7 @@ export const seed = async (knex) => {
 		region: 'Southern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'e8d4238d-be5d-489b-910f-816c6f9c0c2c',
 		asn: 8075,
 		city: 'Tokyo',
 		country: 'JP',
@@ -479,7 +478,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'c4e56c83-714b-4f1c-b673-d0785aac9cb3',
 		asn: 16509,
 		city: 'Seoul',
 		country: 'KR',
@@ -536,7 +535,7 @@ export const seed = async (knex) => {
 		continentName: 'Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'c79c9bfc-43e8-42d7-b5ff-cc9b6b666c4c',
 		asn: 13335,
 		city: 'Paris',
 		country: 'FR',
@@ -577,7 +576,7 @@ export const seed = async (knex) => {
 		region: 'Western Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'cdf85fcc-5249-4dec-a74b-43e1dd4f4591',
 		asn: 16509,
 		city: 'Dublin',
 		country: 'IE',
@@ -628,7 +627,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'b9e38a1b-3758-4ae8-a29e-f960ac3fbb95',
 		asn: 15169,
 		city: 'Madrid',
 		country: 'ES',
@@ -667,7 +666,7 @@ export const seed = async (knex) => {
 		region: 'Southern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '0fc9436b-c27e-473d-8a47-2214a960e6d5',
 		asn: 8075,
 		city: 'Rome',
 		country: 'IT',
@@ -723,7 +722,7 @@ export const seed = async (knex) => {
 		region: 'Southern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'f53904d2-32bc-4f58-992e-6deb0f70ae31',
 		asn: 16509,
 		city: 'Amsterdam',
 		country: 'NL',
@@ -769,7 +768,7 @@ export const seed = async (knex) => {
 		region: 'Western Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '8bdfdab5-9c4b-44df-817d-c5327725b563',
 		asn: 13335,
 		city: 'Stockholm',
 		country: 'SE',
@@ -810,7 +809,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '7e7b8372-beda-4341-a377-5c1c979a4966',
 		asn: 15169,
 		city: 'Vienna',
 		country: 'AT',
@@ -854,7 +853,7 @@ export const seed = async (knex) => {
 		region: 'Western Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'f47c0aa1-edca-43b2-b1fd-0dfbb15bfbe3',
 		asn: 8075,
 		city: 'Zurich',
 		country: 'CH',
@@ -910,7 +909,7 @@ export const seed = async (knex) => {
 		region: 'Western Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '4f839585-81c5-4309-9402-2b43a58bf30f',
 		asn: 16509,
 		city: 'Copenhagen',
 		country: 'DK',
@@ -955,7 +954,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '3ac6e173-7258-45f0-afb5-e847eeb97967',
 		asn: 13335,
 		city: 'Helsinki',
 		country: 'FI',
@@ -1008,7 +1007,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '85b01f4e-d1e4-47fa-8041-dad1e1828f87',
 		asn: 15169,
 		city: 'Oslo',
 		country: 'NO',
@@ -1049,7 +1048,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '74c54376-0fe8-4106-9d50-607b6c954473',
 		asn: 8075,
 		city: 'Warsaw',
 		country: 'PL',
@@ -1104,7 +1103,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'd107a152-a836-4228-abe6-0d2257e2a6e4',
 		asn: 16509,
 		city: 'Brussels',
 		country: 'BE',
@@ -1146,7 +1145,7 @@ export const seed = async (knex) => {
 		region: 'Western Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'c233f33f-5920-4811-95bd-9019f56b64e1',
 		asn: 13335,
 		city: 'Budapest',
 		country: 'HU',
@@ -1196,7 +1195,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'ba152a69-5534-444c-a3a6-a918a5c7feb0',
 		asn: 15169,
 		city: 'Bucharest',
 		country: 'RO',
@@ -1239,7 +1238,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '3938ee13-85ec-4dc4-8007-27b2bfe0d0e6',
 		asn: 8075,
 		city: 'Sofia',
 		country: 'BG',
@@ -1293,7 +1292,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'ce23c312-5b09-4f98-bc3a-6e73830ca446',
 		asn: 16509,
 		city: 'Belgrade',
 		country: 'RS',
@@ -1336,7 +1335,7 @@ export const seed = async (knex) => {
 		region: 'Southern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '3e29ef72-dcc6-48aa-a0f2-f88997e91d1a',
 		asn: 31042,
 		city: 'Belgrade',
 		country: 'RS',
@@ -1378,7 +1377,7 @@ export const seed = async (knex) => {
 		region: 'Southern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '611c2af3-1bde-4b63-a29d-f1eb1e8f4cdb',
 		asn: 13335,
 		city: 'Zagreb',
 		country: 'HR',
@@ -1428,7 +1427,7 @@ export const seed = async (knex) => {
 		region: 'Southern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'dec26574-7739-47c8-9475-c238442d927f',
 		asn: 15169,
 		city: 'Ljubljana',
 		country: 'SI',
@@ -1470,7 +1469,7 @@ export const seed = async (knex) => {
 		region: 'Southern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '69b07f89-7cac-4db3-8e3d-6a43804f84eb',
 		asn: 13335,
 		city: 'Riga',
 		country: 'LV',
@@ -1511,7 +1510,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '994954bf-0f04-4de9-8d6c-26161f1226fa',
 		asn: 15169,
 		city: 'Tallinn',
 		country: 'EE',
@@ -1561,7 +1560,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: '354b5298-ab12-47a4-b121-25c655bdd3bb',
 		asn: 8075,
 		city: 'Vilnius',
 		country: 'LT',
@@ -1603,7 +1602,7 @@ export const seed = async (knex) => {
 		region: 'Northern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'f90f3a04-65e9-412f-a78a-5a6271c3a8f1',
 		asn: 16509,
 		city: 'Bratislava',
 		country: 'SK',
@@ -1656,7 +1655,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'f81ac909-ca9c-442c-afd2-276217f1160a',
 		asn: 15169,
 		city: 'Athens',
 		country: 'GR',
@@ -1711,7 +1710,7 @@ export const seed = async (knex) => {
 	}]);
 
 	await knex('gp_probes').insert([{
-		id: randomUUID(),
+		id: '9cbd41cd-fbee-48f8-88d9-40dd4f5fc79b',
 		asn: 13335,
 		city: 'Istanbul',
 		country: 'TR',
@@ -1749,7 +1748,7 @@ export const seed = async (knex) => {
 		region: 'Western Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'b1648b2c-c567-406c-962f-8b46538dedb9',
 		asn: 15169,
 		city: 'Tbilisi',
 		country: 'GE',
@@ -1802,7 +1801,7 @@ export const seed = async (knex) => {
 		region: 'Western Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '1e5a2f65-b6da-49af-bc6c-b2b7d8a80cb5',
 		asn: 8075,
 		city: 'Yerevan',
 		country: 'AM',
@@ -1843,7 +1842,7 @@ export const seed = async (knex) => {
 		region: 'Western Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '3f87792b-9be2-40e6-81d4-63b63be4892b',
 		asn: 16509,
 		city: 'Baku',
 		country: 'AZ',
@@ -1896,7 +1895,7 @@ export const seed = async (knex) => {
 		region: 'Western Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'f74cc008-8e67-474e-9441-4fdfd472130f',
 		asn: 13335,
 		city: 'Tehran',
 		country: 'IR',
@@ -1934,7 +1933,7 @@ export const seed = async (knex) => {
 		region: 'Southern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'cb2a6228-1ed9-4343-9e91-669aa92c721e',
 		asn: 15169,
 		city: 'Baghdad',
 		country: 'IQ',
@@ -1987,7 +1986,7 @@ export const seed = async (knex) => {
 		region: 'Western Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '787d7799-e634-4ed8-a097-c3271b261a06',
 		asn: 8075,
 		city: 'Kabul',
 		country: 'AF',
@@ -2028,7 +2027,7 @@ export const seed = async (knex) => {
 		region: 'Southern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'f41193c7-f76f-4066-a185-12fdc59e59ed',
 		asn: 16509,
 		city: 'Islamabad',
 		country: 'PK',
@@ -2081,7 +2080,7 @@ export const seed = async (knex) => {
 		region: 'Southern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'c020f2fd-9f8c-44e1-bf73-87617ce18e04',
 		asn: 15169,
 		city: 'Almaty',
 		country: 'KZ',
@@ -2134,7 +2133,7 @@ export const seed = async (knex) => {
 		region: 'Central Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '4b0a1b21-5a9b-4f8d-a79e-eece07eaa801',
 		asn: 8075,
 		city: 'Ulaanbaatar',
 		country: 'MN',
@@ -2175,7 +2174,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '92339981-e3c8-4453-89a7-851a0507d7d6',
 		asn: 16509,
 		city: 'Pyongyang',
 		country: 'KP',
@@ -2228,7 +2227,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '327530a8-92a0-4989-bb13-5e28aec2ad53',
 		asn: 13335,
 		city: 'Vientiane',
 		country: 'LA',
@@ -2266,7 +2265,7 @@ export const seed = async (knex) => {
 		region: 'South-eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'e26b57fb-74e8-434c-9eb4-bb1fabca5091',
 		asn: 15169,
 		city: 'Phnom Penh',
 		country: 'KH',
@@ -2319,7 +2318,7 @@ export const seed = async (knex) => {
 		region: 'South-eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'aa05c58c-3705-4efc-8d84-a6d33a834dea',
 		asn: 8075,
 		city: 'Naypyidaw',
 		country: 'MM',
@@ -2360,7 +2359,7 @@ export const seed = async (knex) => {
 		region: 'South-eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'a6c56525-4c80-45fa-94a6-9c4b1c69998c',
 		asn: 16509,
 		city: 'Thimphu',
 		country: 'BT',
@@ -2414,7 +2413,7 @@ export const seed = async (knex) => {
 	}]);
 
 	await knex('gp_probes').insert([{
-		id: randomUUID(),
+		id: '29d62154-4a6b-4a0c-94e4-1fb2833b10e1',
 		asn: 15169,
 		city: 'New York',
 		country: 'US',
@@ -2456,7 +2455,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '412a40d7-3d11-497e-a40d-7b31da234cce',
 		asn: 8075,
 		city: 'Los Angeles',
 		country: 'US',
@@ -2498,7 +2497,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '7dff2e02-3479-4bdd-ac28-6d38f37e1edf',
 		asn: 13335,
 		city: 'Chicago',
 		country: 'US',
@@ -2537,7 +2536,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '39d39514-ece6-4747-9599-2f019d238aeb',
 		asn: 16509,
 		city: 'Miami',
 		country: 'US',
@@ -2579,7 +2578,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '7e134076-c980-4128-8f07-664024bc8264',
 		asn: 15169,
 		city: 'Seattle',
 		country: 'US',
@@ -2621,7 +2620,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: 'c094eb8f-6ac8-4284-a32f-5c3f2ea19d92',
 		asn: 8075,
 		city: 'Dallas',
 		country: 'US',
@@ -2663,7 +2662,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '2355848c-5d3c-4973-aba2-f88738a90a65',
 		asn: 13335,
 		city: 'Denver',
 		country: 'US',
@@ -2702,7 +2701,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '7a3bb1e0-4906-4124-a720-4135b2b3c0ed',
 		asn: 16509,
 		city: 'Atlanta',
 		country: 'US',
@@ -2744,7 +2743,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: 'ed621dfd-f33e-4e28-adf6-2c8e88741931',
 		asn: 15169,
 		city: 'Boston',
 		country: 'US',
@@ -2786,7 +2785,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '070c14b4-dd60-491b-ad25-f64dccaff64c',
 		asn: 8075,
 		city: 'Phoenix',
 		country: 'US',
@@ -2828,7 +2827,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: '9289d8ea-05e2-4f8e-94f5-92cb492b81e3',
 		asn: 680,
 		city: 'Berlin',
 		country: 'DE',
@@ -2874,7 +2873,7 @@ export const seed = async (knex) => {
 		region: 'Western Europe',
 	},
 	{
-		id: randomUUID(),
+		id: 'b9678028-d7bb-4a16-b88f-c7510a534358',
 		asn: 2514,
 		city: 'Tokyo',
 		country: 'JP',
@@ -2912,7 +2911,7 @@ export const seed = async (knex) => {
 		region: 'Eastern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: '54d411b8-6a84-41c6-b2c8-a2237d3deeea',
 		asn: 57953,
 		city: 'Toronto',
 		country: 'CA',
@@ -2954,7 +2953,7 @@ export const seed = async (knex) => {
 		region: 'Northern America',
 	},
 	{
-		id: randomUUID(),
+		id: 'daa67ac6-6dbf-4fe1-b04d-b95ea2772f5e',
 		asn: 5052,
 		city: 'Sydney',
 		country: 'AU',
@@ -2996,7 +2995,7 @@ export const seed = async (knex) => {
 		region: 'Australia and New Zealand',
 	},
 	{
-		id: randomUUID(),
+		id: 'bfebba39-093a-40a1-8678-d50029db56a1',
 		asn: 10523,
 		city: 'Sao Paulo',
 		country: 'BR',
@@ -3038,7 +3037,7 @@ export const seed = async (knex) => {
 		region: 'South America',
 	},
 	{
-		id: randomUUID(),
+		id: '7ddbeaf9-a5eb-401f-970d-ac506bf0876a',
 		asn: 9498,
 		city: 'Mumbai',
 		country: 'IN',
@@ -3080,7 +3079,7 @@ export const seed = async (knex) => {
 		region: 'Southern Asia',
 	},
 	{
-		id: randomUUID(),
+		id: 'b8a02c4c-dc6e-4682-bf65-1b87c114ef31',
 		asn: 16509,
 		city: 'New York',
 		country: 'US',
