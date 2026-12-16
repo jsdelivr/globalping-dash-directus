@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22.x
+      - name: Test Dash preview refresh
+        run: node --test .github/scripts/refresh-dash-previews.test.mjs
       - name: Restore Turbo cache
         uses: actions/cache@v6
         with:
