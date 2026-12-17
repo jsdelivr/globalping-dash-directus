@@ -16,8 +16,8 @@ const ORGS = [
 		user_type: 'sponsor',
 		sponsors: [{ github_id: '1234567890', github_login: 'john' }],
 		members: [
-			{ github_username: 'john', role: 'admin', ip: '192.0.2.21', notification_preferences: { probe_adopted: { enabled: false }, low_credits: { enabled: true, emailEnabled: true } } },
-			{ github_username: 'teammate', first_name: 'Test', last_name: 'Teammate', role: 'admin', external_identifier: '2000000002', ip: '192.0.2.22' },
+			{ github_username: 'john', role: 'admin', ip: '192.0.2.21', probeId: '5d4fd33b-00d4-4297-b083-78091dd5b6f1', notification_preferences: { probe_adopted: { enabled: false }, low_credits: { enabled: true, emailEnabled: true } } },
+			{ github_username: 'teammate', first_name: 'Test', last_name: 'Teammate', role: 'admin', external_identifier: '2000000002', ip: '192.0.2.22', probeId: '5223dbeb-c29e-42d9-a369-926f386b109f' },
 		],
 	},
 	{
@@ -27,8 +27,8 @@ const ORGS = [
 		// acme-sponsor sends its credits to member-org through a redirect.
 		sponsors: [{ github_id: '2000000002', github_login: 'teammate' }, { github_id: '9200000001', github_login: 'acme-sponsor', redirected: true }],
 		members: [
-			{ github_username: 'john', role: 'member', ip: '192.0.2.31' },
-			{ github_username: 'teammate', role: 'admin', ip: '192.0.2.32' },
+			{ github_username: 'john', role: 'member', ip: '192.0.2.31', probeId: '55838551-9866-41bd-81f0-f34a5f061ec8' },
+			{ github_username: 'teammate', role: 'admin', ip: '192.0.2.32', probeId: '590c2883-2ff5-4ea5-b173-f534f416efac' },
 		],
 	},
 	{
@@ -38,7 +38,7 @@ const ORGS = [
 		sponsors: [{ github_id: '1234567890', github_login: 'john' }],
 		members: [
 			{ github_username: 'john', role: 'viewer' },
-			{ github_username: 'teammate', role: 'admin', ip: '192.0.2.42' },
+			{ github_username: 'teammate', role: 'admin', ip: '192.0.2.42', probeId: '6fd6c7f8-ba07-4db9-ad9d-64a7710bd980' },
 		],
 	},
 	{
@@ -110,13 +110,13 @@ export const seed = async (knex) => {
 			// John keeps his existing personal data. Only the new teammate needs personal items.
 			// Org items are created for every admin/member of a populated org, including reused users.
 			const itemSets = [
-				...member.external_identifier ? [{ suffix: '', ip: member.ip.replace('192.0.2.', '198.51.100.'), accountId: personalAccount.id, app: authCodeApp, systemTags: [] }] : [],
-				...populated && role !== 'viewer' ? [{ suffix: `-${name}`, ip: member.ip, accountId: orgAccount.id, app: discordApp, systemTags: org.public_probes ? [ `u-${name}` ] : [] }] : [],
+				...member.external_identifier ? [{ probeId: 'd23929c8-338a-4832-9ebf-f406c4242a7e', suffix: '', ip: member.ip.replace('192.0.2.', '198.51.100.'), accountId: personalAccount.id, app: authCodeApp, systemTags: [] }] : [],
+				...populated && role !== 'viewer' ? [{ probeId: member.probeId, suffix: `-${name}`, ip: member.ip, accountId: orgAccount.id, app: discordApp, systemTags: org.public_probes ? [ `u-${name}` ] : [] }] : [],
 			];
 
-			for (const { suffix, ip, accountId, app, systemTags } of itemSets) {
+			for (const { probeId, suffix, ip, accountId, app, systemTags } of itemSets) {
 				await knex('gp_probes').insert({
-					id: randomUUID(),
+					id: probeId,
 					uuid: randomUUID(),
 					name: `${username}${suffix}-probe`,
 					ip,

@@ -22,7 +22,7 @@ export const seed = async (knex) => {
 		{
 			user: user.id,
 			collection: 'gp_tokens',
-			layout_query: { tabular: { fields: [ 'id', 'user_created', 'name', 'value', 'expire', 'origins', 'date_last_used' ] } },
+			layout_query: { tabular: { fields: [ 'id', 'user_created.first_name', 'name', 'value', 'expire', 'origins', 'date_last_used' ] } },
 			icon: 'bookmark',
 		},
 		{

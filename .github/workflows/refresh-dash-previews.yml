@@ -1,0 +1,25 @@
+name: Refresh Dash previews
+
+on:
+  push:
+    branches: [ '**' ]
+  delete:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: vars.COOLIFY_DASH_PREVIEW_UUID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - run: node .github/scripts/refresh-dash-previews.mjs
+        env:
+          COOLIFY_DASH_PREVIEW_UUID: ${{ vars.COOLIFY_DASH_PREVIEW_UUID }}
+          COOLIFY_SEEDED_DASHBOARD_DOMAIN: ${{ vars.COOLIFY_SEEDED_DASHBOARD_DOMAIN }}
+          COOLIFY_DEPLOY_TOKEN: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}

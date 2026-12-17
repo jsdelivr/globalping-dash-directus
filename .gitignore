@@ -19,5 +19,3 @@ config/local*
 CLAUDE.md
 docs/
 .worktrees/
-/.preview-dashboard/
-/.preview.Dockerfile
