@@ -45,6 +45,8 @@ const addProbe = async (user: User, overrides: Partial<typeof probeDefaults> = {
 	return probe;
 };
 
+const probeTest = (measurementId: string, timestamp: string) => ({ timestamp, measurementId, testId: 0, testType: 'ping', outcome: 'finished' });
+
 const saveCity = (page: Page, city: string) => expect(async () => {
 	await page.getByRole('combobox', { name: 'City name' }).fill(city);
 	await page.getByRole('button', { name: 'Save', exact: true }).click({ timeout: 2000 });
@@ -147,6 +149,61 @@ test('Restart a probe and view its logs', async ({ page, user }) => {
 	await page.goto(`/probes/${probe.id}`);
 	await page.getByRole('button', { name: 'Restart probe' }).click();
 	await expect(page.getByRole('region', { name: 'Probe logs' })).toContainText('Probe started');
+});
+
+test('View recent probe tests as they arrive', async ({ page, user }) => {
+	const probe = await addProbe(user);
+	const liveCursor = '1783328400000';
+	await page.route(`**/v1/probes/${probe.id}/stats**`, route => route.fulfill({ json: { stats: [] } }));
+
+	await page.route(`**/v1/probes/${probe.id}/tests**`, (route) => {
+		const live = new URL(route.request().url()).searchParams.get('after') === liveCursor;
+
+		return route.fulfill({
+			json: {
+				tests: [ live ? probeTest('2LiveTestArrived000021i1v', '2026-07-06T10:00:05.000Z') : probeTest('2FirstTestLoaded000021i1u', '2026-07-06T10:00:00.000Z') ],
+				oldestCursor: null,
+				liveCursor,
+				hasOlder: false,
+			},
+		});
+	});
+
+	await page.goto(`/probes/${probe.id}?tab=tests`);
+	const rows = page.getByRole('table', { name: 'Recent tests' }).getByRole('row');
+	await expect(rows).toHaveCount(3);
+	await expect(rows.nth(1)).toContainText('2LiveTestArrived000021i1v');
+	await expect(rows.nth(2)).toContainText('2FirstTestLoaded000021i1u');
+	await expect(rows.nth(1).getByRole('link')).toHaveAttribute('href', /\?measurement=2LiveTestArrived000021i1v$/);
+	await expect(page.getByRole('heading', { name: 'Recent tests' })).toContainText('Live');
+});
+
+test('Search and filter recent probe tests', async ({ page, user }) => {
+	const probe = await addProbe(user);
+	await page.route(`**/v1/probes/${probe.id}/stats**`, route => route.fulfill({ json: { stats: [] } }));
+
+	await page.route(`**/v1/probes/${probe.id}/tests**`, (route) => {
+		const missing = new URL(route.request().url()).searchParams.get('search') === 'missing';
+		return route.fulfill({ json: { tests: missing ? [] : [ probeTest('2SearchableTest0000021i1u', '2026-07-06T10:00:00.000Z') ], oldestCursor: null, liveCursor: '1783328400000', hasOlder: false } });
+	});
+
+	await page.goto(`/probes/${probe.id}?tab=tests`);
+	const table = page.getByRole('table', { name: 'Recent tests' });
+	const search = page.getByRole('textbox', { name: 'Search measurement IDs' });
+	await expect(table).toContainText('2SearchableTest0000021i1u');
+
+	await search.fill('missing');
+	await expect(table).toContainText('No tests match the active filters.');
+	await expect(page).toHaveURL(/recentTestsSearch=missing/);
+	await table.getByRole('button', { name: 'Clear filters' }).click();
+	await expect(table).toContainText('2SearchableTest0000021i1u');
+	await expect(search).toHaveValue('');
+
+	const outcomeRequest = page.waitForRequest(request => new URL(request.url()).searchParams.get('outcomes') === 'finished,failedTarget,failedResolver,failedInternal');
+	await page.getByRole('combobox', { name: 'Outcome:' }).press('ArrowDown');
+	await page.getByRole('option', { name: 'Timed out' }).click();
+	await outcomeRequest;
+	await expect(page).toHaveURL(/recentTestsOutcome=finished,failedTarget,failedResolver,failedInternal/);
 });
 
 test('Delete a probe', async ({ page, user }) => {
