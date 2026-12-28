@@ -27,14 +27,14 @@ export default defineEndpoint((router, context) => {
 		const requestRedirect = new URL(typeof req.query.url === 'string' ? req.query.url : '', dashHome);
 		const isLoopbackRedirect = loopbackHostnames.includes(dashUrl.hostname)
 			&& loopbackHostnames.includes(requestRedirect.hostname)
-			&& requestRedirect.protocol === dashUrl.protocol
-			&& requestRedirect.port === dashUrl.port;
+			&& requestRedirect.protocol === dashUrl.protocol;
 
 		if (isLoopbackRedirect) {
 			requestRedirect.hostname = dashUrl.hostname;
 		}
 
-		const isRequestRedirectValid = requestRedirect.origin === dashUrl.origin
+		const isRequestRedirectValid = isLoopbackRedirect
+			|| requestRedirect.origin === dashUrl.origin
 			|| requestRedirect.hostname === 'globalping.io'
 			|| requestRedirect.hostname.endsWith('.globalping.io');
 		const redirect = isRequestRedirectValid ? requestRedirect.toString() : dashHome;
